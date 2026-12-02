@@ -1,42 +1,102 @@
----
-layout: page
-description: "Not a real programmer."
----
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Stephen Lau 的个人主页，收录 Android 和 macOS 工具、开源项目与博客文章。">
+  <meta name="theme-color" content="#181b1d">
+  <link rel="alternate" type="application/rss+xml" title="Stephen Lau 的博客" href="./feed.xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./site.js" defer></script>
+  <title>Stephen Lau · 开源项目和博客</title>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="frame home">
+    <header class="profile">
+      <div class="profile-intro">
+        <img class="portrait" src="./assets/stephen-portrait.jpg" alt="" width="437" height="437" data-reveal>
+        <h1 lang="en" data-reveal>Stephen Lau</h1>
+        <p data-reveal>TODO</p>
+      </div>
+      <nav class="section-nav" aria-label="首页章节" data-reveal>
+        <a href="./about/index.html">关于我</a>
+        <a href="#projects" aria-current="location">开源项目</a>
+        <a href="#writing">博客</a>
+      </nav>
+      <a class="profile-github" href="https://github.com/etet2007" data-reveal>GitHub <span>@etet2007</span></a>
+    </header>
 
-{% for post in paginator.posts %}
-<div class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl }}">
-        <h2 class="post-title">
-            {{ post.title }}
-        </h2>
-        {% if post.subtitle %}
-        <h3 class="post-subtitle">
-            {{ post.subtitle }}
-        </h3>
-        {% endif %}
-        <div class="post-content-preview">
-            {{ post.content | strip_html | truncate:200 }}
+    <main id="main" class="home-content">
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title" data-reveal>开源项目</h2>
+        <div class="projects">
+          <article class="project" id="grove">
+            <a class="shot project-thumbnail" href="./assets/grove-changes.png" data-preview data-reveal>
+              <img src="./assets/grove-changes.png" width="2880" height="1764" alt="Grove 在同一个窗口展示多个 Git 仓库的改动">
+            </a>
+            <div class="project-detail">
+              <h3 data-reveal><a href="https://etet2007.github.io/Grove/" lang="en">Grove</a></h3>
+              <p data-reveal>macOS 上的多仓库 Git 客户端。一起查看多个仓库的改动、提交历史和同一任务的 worktree。</p>
+              <div class="project-links" data-reveal>
+                <a href="https://github.com/etet2007/Grove">源码<span class="sr-only"> · Grove</span></a>
+                <a href="./assets/grove-history.png" data-preview data-alt="Grove 的跨仓库提交历史">提交历史截图</a>
+                <span>Swift · macOS</span>
+              </div>
+            </div>
+          </article>
+          <article class="project" id="adbhelper">
+            <a class="shot project-thumbnail" href="./assets/app-operations.webp" data-preview data-reveal>
+              <img src="./assets/app-operations.webp" width="1600" height="924" alt="AdbHelper 的设备和应用管理界面" loading="lazy">
+            </a>
+            <div class="project-detail">
+              <h3 data-reveal><a href="https://etet2007.github.io/AdbHelper-public/" lang="en">AdbHelper</a></h3>
+              <p data-reveal>桌面端的 Android 调试工具，支持拖拽安装 APK、查看 Logcat 和分析内存。</p>
+              <div class="project-links" data-reveal>
+                <a href="https://github.com/etet2007/AdbHelper-public">源码<span class="sr-only"> · AdbHelper</span></a>
+                <a href="./assets/performance.webp" data-preview data-alt="AdbHelper 的内存与电量分析界面">性能分析截图</a>
+                <span>Kotlin · Compose</span>
+              </div>
+            </div>
+          </article>
         </div>
-    </a>
-    <p class="post-meta">
-        Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {{ post.date | date: "%B %-d, %Y" }}
-    </p>
-</div>
-<hr>
-{% endfor %}
+        <ul class="entries small-projects" aria-label="更多项目">
+          <li data-reveal><a href="https://github.com/etet2007/FloatingBall"><span lang="en">FloatingBall</span><span>Android 悬浮球手势</span></a></li>
+        </ul>
+        <a class="section-link" href="https://github.com/etet2007?tab=repositories">查看全部仓库</a>
+      </section>
 
-<!-- Pager -->
-{% if paginator.total_pages > 1 %}
-<ul class="pager">
-    {% if paginator.previous_page %}
-    <li class="previous">
-        <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
-    </li>
-    {% endif %}
-    {% if paginator.next_page %}
-    <li class="next">
-        <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
-    </li>
-    {% endif %}
-</ul>
-{% endif %}
+      <section id="writing" aria-labelledby="writing-title">
+        <h2 id="writing-title" data-reveal>博客</h2>
+        <a class="writing-feature" href="./2017/12/10/2017.6-turkey-4/index.html" data-reveal>
+          <img src="./assets/archive/515d5bfd5e63df07.jpg" alt="从庭院望向苏丹艾哈迈德清真寺" width="1800" height="1200" loading="lazy">
+          <span>
+            <strong>土耳其十日行路线与照片（4）</strong>
+            <span>伊斯坦布尔的蓝色清真寺</span>
+            <time datetime="2017-12-10">2017.12</time>
+          </span>
+        </a>
+        <ul class="entries" aria-label="精选文章">
+          <li data-reveal><a href="./2017/11/01/Android-Plugin-for-Gradle-%26-Gradle/index.html"><span>Android Plugin for Gradle &amp; Gradle</span><time datetime="2017-11-01">2017.11</time></a></li>
+          <li data-reveal><a href="./2017/11/01/Head-First-%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/index.html"><span>Head First 设计模式</span><time datetime="2017-11-01">2017.11</time></a></li>
+          <li data-reveal><a href="./2017/01/19/cathedral-and-bazaar/index.html"><span>大教堂与集市</span><time datetime="2017-01-19">2017.01</time></a></li>
+        </ul>
+        <div class="writing-links" data-reveal>
+          <a class="section-link" href="./blog/index.html">全部文章</a>
+          <a href="./feed.xml">RSS</a>
+        </div>
+      </section>
+
+      <footer class="site-footer home-footer" data-reveal>
+        <a href="./about/index.html">关于 Stephen Lau</a>
+        <a href="./portfolio/index.html">相册</a>
+      </footer>
+    </main>
+  </div>
+
+  <dialog class="preview" aria-label="项目截图预览">
+    <form method="dialog"><button type="submit">关闭预览</button></form>
+    <img alt="">
+  </dialog>
+</body>
+</html>
