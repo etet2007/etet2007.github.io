@@ -78,6 +78,7 @@ img { display: block; width: 100%; height: auto; }
   background: var(--thumbnail);
 }
 .project-thumbnail img { height: 100%; object-fit: contain; }
+.project-thumbnail--garden img { object-fit: cover; object-position: center 60%; }
 .shot { display: block; min-width: 0; cursor: zoom-in; }
 .project h3 a { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; }
 .project h3 a:hover { text-decoration: underline; }
