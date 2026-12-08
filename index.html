@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Stephen Lau 的个人主页，收录 Android 和 macOS 应用、个人项目与博客文章。">
+  <meta name="theme-color" content="#080909">
+  <link rel="alternate" type="application/rss+xml" title="Stephen Lau 的博客" href="./feed.xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./site-shell.css">
+  <link rel="stylesheet" href="./home.css?v=5">
+  <script src="./site.js?v=3" defer></script>
+  <script src="./hero-grid-scan.js" defer></script>
+  <script src="./project-scenes.js" defer></script>
+  <title>Stephen Lau · 项目和博客</title>
+</head>
+<body class="portfolio-site portfolio-home">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="portfolio-bar">
+    <a class="portfolio-brand" href="#top" aria-label="Stephen Lau 首页">
+      <img src="./assets/stephen-portrait.jpg" width="36" height="36" alt="">
+      <span>Stephen Lau</span>
+    </a>
+    <nav class="section-nav" aria-label="首页章节">
+      <a href="./about/index.html">关于我</a>
+      <a href="#projects">项目</a>
+      <a href="#writing">博客</a>
+    </nav>
+    <button class="theme-toggle" type="button" hidden><span aria-hidden="true">◐</span> <span class="theme-label">浅色</span></button>
+  </header>
+
+  <main id="main">
+    <section id="top" class="home-hero" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <a class="hero-scroll" href="#projects" aria-label="向下浏览项目">
+        <span aria-hidden="true">Scroll</span>
+        <span class="hero-scroll-line" aria-hidden="true"></span>
+      </a>
+      <div class="hero-copy">
+        <p class="hero-role"><span>Android客户端开发</span></p>
+        <h1 id="hero-title" lang="en" aria-label="Stephen Lau">
+          <span class="hero-line"><span>Stephen</span></span>
+          <span class="hero-line hero-line--glow"><span>Lau</span></span>
+        </h1>
+        <p class="hero-summary">有Android、HarmonyOS、Compose、Flutter、iOS项目经验。</p>
+      </div>
+      <div class="hero-actions">
+        <a class="hero-primary" href="#projects">查看项目 <span aria-hidden="true">↓</span></a>
+        <a href="./about/index.html">关于我</a>
+        <div class="hero-contact">
+          <a href="https://github.com/etet2007">GitHub · @etet2007</a>
+          <a href="mailto:120220149@qq.com">120220149@qq.com</a>
+        </div>
+      </div>
+      <a class="hero-feature" href="#grove" aria-label="查看 Grove 项目">
+        <span class="hero-feature-stage">
+          <img class="hero-feature-shot" src="./assets/grove-changes.png" alt="" width="2880" height="1764">
+          <span class="hero-feature-title">
+            <img src="./assets/grove-icon.png" alt="" width="36" height="36">
+            <span><strong>Grove</strong><small>多仓库 Git 客户端</small></span>
+          </span>
+        </span>
+      </a>
+      <div class="hero-stack">
+        <div class="hero-stack-track">
+          <ul aria-label="开发技术">
+            <li>Android</li>
+            <li>macOS</li>
+            <li>Kotlin</li>
+            <li>Swift</li>
+            <li>Jetpack Compose</li>
+            <li>Flutter</li>
+            <li>Git</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>Android</li>
+            <li>macOS</li>
+            <li>Kotlin</li>
+            <li>Swift</li>
+            <li>Jetpack Compose</li>
+            <li>Flutter</li>
+            <li>Git</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="frame home-content">
+      <section id="projects" aria-labelledby="projects-title">
+        <header class="home-section-heading">
+          <h2 id="projects-title" data-reveal>项目</h2>
+          <a class="section-link" href="https://github.com/etet2007?tab=repositories">查看全部仓库 ↗</a>
+        </header>
+        <div class="projects">
+          <article class="project" id="grove">
+            <div class="project-detail">
+              <h3 data-reveal>
+                <a href="https://etet2007.github.io/Grove/" lang="en">
+                  <img class="project-icon" src="./assets/grove-icon.png" width="32" height="32" alt="">
+                  Grove
+                </a>
+              </h3>
+              <p data-reveal>macOS 上的多仓库 Git 客户端。一起查看多个仓库的改动、提交历史和同一任务的 worktree。</p>
+              <div class="project-links" data-reveal>
+                <a href="https://github.com/etet2007/Grove/releases">下载<span class="sr-only"> · Grove</span></a>
+                <a href="https://etet2007.github.io/Grove/">项目主页<span class="sr-only"> · Grove</span></a>
+                <a href="./assets/grove-history.png" data-preview data-alt="Grove 的跨仓库提交历史">提交历史截图</a>
+                <span>Swift · macOS</span>
+              </div>
+            </div>
+            <a class="shot project-thumbnail" href="./assets/grove-changes.png" data-preview data-scene="surface">
+              <canvas class="project-grid" aria-hidden="true"></canvas>
+              <span class="project-scene project-scene--layered">
+                <img class="project-screenshot" src="./assets/grove-changes.png" width="2880" height="1764" alt="Grove 在同一个窗口展示多个 Git 仓库的改动">
+                <img class="project-screenshot project-screenshot--behind" src="./assets/grove-history.png" width="2880" height="1764" alt="" loading="lazy">
+              </span>
+            </a>
+          </article>
+          <article class="project" id="adbhelper">
+            <div class="project-detail">
+              <h3 data-reveal>
+                <a href="https://etet2007.github.io/AdbHelper-public/" lang="en">
+                  <img class="project-icon" src="./assets/adbhelper-icon.png" width="32" height="32" alt="">
+                  AdbHelper
+                </a>
+              </h3>
+              <p data-reveal>桌面端的 Android 调试工具，支持拖拽安装 APK、查看 Logcat 和分析内存。</p>
+              <div class="project-links" data-reveal>
+                <a href="https://github.com/etet2007/AdbHelper-public/releases/latest">下载<span class="sr-only"> · AdbHelper</span></a>
+                <a href="https://etet2007.github.io/AdbHelper-public/">项目主页<span class="sr-only"> · AdbHelper</span></a>
+                <a href="./assets/performance.webp" data-preview data-alt="AdbHelper 的性能工具界面，提供内存记录、堆转储、HPROF 分析和电量统计">性能分析截图</a>
+                <span>Kotlin · Compose</span>
+              </div>
+            </div>
+            <a class="shot project-thumbnail" href="./assets/app-operations.webp" data-preview data-scene="tunnel">
+              <canvas class="project-grid" aria-hidden="true"></canvas>
+              <span class="project-scene project-scene--layered">
+                <img class="project-screenshot" src="./assets/app-operations.webp" width="2600" height="1500" alt="AdbHelper 的应用操作界面，顶部可选择设备和连接 Wi-Fi，侧栏可打开性能工具、Logcat 和文件管理" loading="lazy">
+                <img class="project-screenshot project-screenshot--behind" src="./assets/performance.webp" width="2600" height="1500" alt="" loading="lazy">
+              </span>
+            </a>
+          </article>
+          <article class="project" id="floatingball">
+            <div class="project-detail">
+              <h3 data-reveal>
+                <a href="https://github.com/etet2007/FloatingBall" lang="en">
+                  <img class="project-icon" src="./assets/floatingball-icon.png" width="32" height="32" alt="">
+                  FloatingBall
+                </a>
+              </h3>
+              <p data-reveal>用 Android 悬浮球的点击和滑动手势返回、回到桌面，或打开最近任务。</p>
+              <div class="project-links" data-reveal>
+                <a href="https://github.com/etet2007/FloatingBall/releases">下载<span class="sr-only"> · FloatingBall</span></a>
+                <a href="./assets/floatingball-gestures.jpg" data-preview data-alt="FloatingBall 的点击与滑动手势配置">手势配置截图</a>
+                <span>Java · Android</span>
+              </div>
+            </div>
+            <a class="shot project-thumbnail" href="./assets/floatingball-settings.jpg" data-preview data-scene="wave">
+              <canvas class="project-grid" aria-hidden="true"></canvas>
+              <span class="project-scene project-scene--layered project-scene--portrait">
+                <img class="project-screenshot" src="./assets/floatingball-settings.jpg" width="1080" height="2160" alt="FloatingBall 的悬浮球大小、透明度和背景设置" loading="lazy">
+                <img class="project-screenshot project-screenshot--behind" src="./assets/floatingball-gestures.jpg" width="1080" height="2160" alt="" loading="lazy">
+              </span>
+            </a>
+          </article>
+          <article class="project" id="eudemonia">
+            <div class="project-detail">
+              <h3 data-reveal>
+                <a href="https://etet2007.github.io/eudemonia-pages/" lang="en">
+                  <img class="project-icon" src="./assets/eudemonia-icon.png" width="32" height="32" alt="">
+                  Eudemonia
+                </a>
+              </h3>
+              <p data-reveal>一款 Android 日常记录应用。记下睡眠、运动和心情，看幸福花园随记录慢慢生长。</p>
+              <div class="project-links" data-reveal>
+                <a href="https://etet2007.github.io/eudemonia-pages/">项目主页<span class="sr-only"> · Eudemonia</span></a>
+                <span>Kotlin · Android</span>
+              </div>
+            </div>
+            <a class="shot project-thumbnail" href="./assets/eudemonia-dashboard.webp" data-preview data-scene="surface">
+              <canvas class="project-grid" aria-hidden="true"></canvas>
+              <span class="project-scene project-scene--layered project-scene--portrait">
+                <img class="project-screenshot" src="./assets/eudemonia-dashboard.webp" width="1080" height="2374" alt="Eudemonia 首页，展示幸福花园、趋势、运动和睡眠记录" loading="lazy">
+                <img class="project-screenshot project-screenshot--behind" src="./assets/eudemonia-garden.webp" width="1080" height="2374" alt="" loading="lazy">
+              </span>
+            </a>
+          </article>
+          <article class="project" id="xiaxia-learning">
+            <div class="project-detail">
+              <h3 data-reveal>虾虾学习</h3>
+              <p data-reveal>给孩子做的家庭学习应用。家长可以录入词卡、布置跟读作业，孩子可以听读词语、背古诗、练口算。选了「不会」的词还会在之后的练习里出现。</p>
+              <div class="project-links" data-reveal>
+                <a href="./xiaxia-learning/">在线体验<span class="sr-only"> · 虾虾学习</span></a>
+                <span>网页 · Android</span>
+              </div>
+            </div>
+            <a class="shot project-thumbnail" href="./assets/xiaxia-learning-practice.jpg" data-preview data-scene="wave">
+              <canvas class="project-grid" aria-hidden="true"></canvas>
+              <span class="project-scene">
+                <img class="project-screenshot" src="./assets/xiaxia-learning-practice.jpg" width="1280" height="886" alt="虾虾学习的示例词卡。孩子可以点播读音、查看提示，再选会或不会。" loading="lazy">
+              </span>
+            </a>
+          </article>
+          <article class="project" id="chess-learning">
+            <div class="project-detail">
+              <h3 data-reveal><a href="https://etet2007.github.io/ChessLearning/">棋步练习</a></h3>
+              <p data-reveal>中文国际象棋练习应用。用棋盘题练习应对威胁、战术和基础残局，也可以离线与 Stockfish 对战。</p>
+              <div class="project-links" data-reveal>
+                <a href="https://github.com/etet2007/ChessLearning/releases/latest">下载<span class="sr-only"> · 棋步练习</span></a>
+                <a href="https://github.com/etet2007/ChessLearning">源码<span class="sr-only"> · 棋步练习</span></a>
+                <span>Kotlin · Android</span>
+              </div>
+            </div>
+            <a class="shot project-thumbnail" href="./assets/chess-learning-practice.png" data-preview data-scene="tunnel">
+              <canvas class="project-grid" aria-hidden="true"></canvas>
+              <span class="project-scene">
+                <img class="project-screenshot" src="./assets/chess-learning-practice.png" width="1080" height="2400" alt="棋步练习的国际象棋战术题，棋盘下方可查看提示和答案。" loading="lazy">
+              </span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section id="writing" aria-labelledby="writing-title">
+        <header class="home-section-heading">
+          <h2 id="writing-title" data-reveal>博客</h2>
+          <a class="section-link" href="./blog/index.html">全部文章 ↗</a>
+        </header>
+        <a class="writing-feature" href="./2017/12/10/2017.6-turkey-4/index.html" data-reveal>
+          <img src="./assets/archive/515d5bfd5e63df07.jpg" alt="从庭院望向苏丹艾哈迈德清真寺" width="1800" height="1200" loading="lazy">
+          <span>
+            <strong>土耳其十日行路线与照片（4）</strong>
+            <span>伊斯坦布尔的蓝色清真寺</span>
+            <time datetime="2017-12-10">2017.12</time>
+          </span>
+        </a>
+        <ul class="entries" aria-label="精选文章">
+          <li data-reveal><a href="./2017/11/01/Android-Plugin-for-Gradle-%26-Gradle/index.html"><span>Android Plugin for Gradle &amp; Gradle</span><time datetime="2017-11-01">2017.11</time></a></li>
+          <li data-reveal><a href="./2017/11/01/Head-First-%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/index.html"><span>Head First 设计模式</span><time datetime="2017-11-01">2017.11</time></a></li>
+          <li data-reveal><a href="./2017/01/19/cathedral-and-bazaar/index.html"><span>大教堂与集市</span><time datetime="2017-01-19">2017.01</time></a></li>
+        </ul>
+        <div class="writing-links" data-reveal>
+          <a href="./feed.xml">RSS</a>
+        </div>
+      </section>
+
+      <footer class="site-footer home-footer" data-reveal>
+        <a href="./about/index.html">关于 Stephen Lau</a>
+        <a href="./portfolio/index.html">相册</a>
+        <a href="https://github.com/etet2007">GitHub</a>
+      </footer>
+    </div>
+  </main>
+
+  <dialog class="preview" aria-label="项目截图预览">
+    <form method="dialog"><button type="submit">关闭预览</button></form>
+    <img alt="">
+  </dialog>
+</body>
+</html>

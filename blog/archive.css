@@ -1,0 +1,51 @@
+.archive-page, .article-page {
+  max-width: 56rem;
+  padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem);
+}
+.article-page { max-width: 49rem; }
+.archive-header, .article-header { margin-bottom: clamp(2rem, 5vw, 3.25rem); }
+.archive-header h1, .article-header h1 {
+  font: 600 clamp(2.3rem, 5.2vw, 4.5rem)/1.12 var(--display);
+  text-wrap: balance;
+}
+.archive-header p, .article-header p { margin-top: 0.85rem; color: var(--muted); }
+.archive-year { margin-bottom: 0.6rem; }
+.archive-nav, .article-neighbors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.75rem;
+  margin-top: 2.25rem;
+  color: var(--accent);
+}
+.archive-nav a, .back-link { display: inline-block; padding-block: 0.45rem; }
+.back-link { margin-bottom: 0.95rem; color: var(--accent); }
+.tag-section + .tag-section { margin-top: 1.65rem; }
+.tag-section h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+
+.prose { font-size: 1.0625rem; line-height: 1.85; overflow-wrap: anywhere; }
+.prose > * + *, .prose li + li { margin-top: 0.8rem; }
+.prose h2 { margin-top: 1.75rem; font-size: clamp(1.5rem, 3.5vw, 2rem); }
+.prose h3, .prose h4 { margin-top: 1.35rem; font-size: 1.2rem; line-height: 1.45; }
+.prose blockquote {
+  margin-inline: 0;
+  padding: 0.8rem 1.15rem;
+  background: var(--stone);
+}
+.prose pre {
+  overflow: auto;
+  padding: 1rem;
+  background: var(--stone);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.prose :not(pre) > code { background: var(--stone); padding-inline: 0.15em; }
+.prose table { border-collapse: collapse; display: block; max-width: 100%; overflow: auto; }
+.prose th, .prose td { padding: 0.5rem 0.75rem; border-block-end: 1px solid var(--muted); text-align: start; }
+.prose img { width: auto; max-width: 100%; margin-block: 1rem; }
+.prose a, .missing-media a { color: var(--accent); }
+.missing-media { margin-top: 1.75rem; padding: 0.85rem 1.15rem; background: var(--stone); color: var(--muted); }
+.missing-media summary { cursor: pointer; }
+.missing-media ul, .missing-media .prose { margin-top: 0.65rem; }
+.article-neighbors a { flex: 1 1 13rem; padding-block: 0.65rem; }
+.article-neighbors a span { display: block; font-size: 0.9375rem; color: var(--muted); }
+.photo-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); align-items: start; gap: 1rem; }

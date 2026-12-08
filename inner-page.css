@@ -1,0 +1,66 @@
+.inner-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.inner-page .frame { width: min(100% - 2 * var(--portfolio-edge), 65rem); }
+
+.inner-page .archive-page {
+  flex: 1;
+  padding-top: clamp(7.5rem, 12vw, 11rem);
+}
+
+.inner-page .archive-header {
+  margin-bottom: clamp(1.75rem, 5vw, 3.5rem);
+  padding-bottom: clamp(1rem, 3vw, 1.5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.inner-page .archive-header h1 {
+  font: 700 clamp(3rem, 7vw, 6.25rem)/1 var(--title-font);
+  letter-spacing: -0.055em;
+}
+
+.inner-page .archive-header p { margin-top: 1rem; }
+.inner-page .archive-year { font: 700 clamp(1.7rem, 3vw, 2.6rem)/1.2 var(--title-font); }
+.inner-page .entries li { border-bottom: 1px solid var(--line); }
+.inner-page .entries a { padding-block: 0.95rem; }
+.inner-page .entries time { font-variant-numeric: tabular-nums; }
+
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(8rem, 21vw, 15rem);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.about-intro p { color: var(--muted); }
+.about-intro p + p { margin-top: 0.45rem; }
+.about-intro .about-name {
+  margin-bottom: 1rem;
+  color: var(--ink);
+  font: 700 clamp(1.85rem, 5vw, 4rem)/1.06 var(--title-font);
+  letter-spacing: -0.04em;
+}
+
+.about-portrait {
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  object-fit: cover;
+}
+
+.inner-page .prose h2 { font-family: var(--title-font); }
+.inner-page .prose blockquote {
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: 0.55rem;
+}
+.inner-page .prose blockquote p + p { margin-top: 0.85rem; }
+.inner-footer { flex-wrap: wrap; border-top: 1px solid var(--line); }
+
+@media (max-width: 32.5rem) {
+  .about-intro { grid-template-columns: minmax(0, 1fr); }
+  .about-portrait { width: 7rem; grid-row: 1; }
+}

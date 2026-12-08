@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Android Plugin for Gradle &amp; Gradle · Stephen Lau</title>
+  <link rel="alternate" type="application/rss+xml" title="Stephen Lau 的博客" href="../../../../feed.xml">
+  <link rel="stylesheet" href="../../../../style.css">
+  <link rel="stylesheet" href="../../../../blog/archive.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="frame site-header">
+    <a class="identity" href="../../../../index.html">Stephen Lau</a>
+    <nav aria-label="主导航">
+      <a href="../../../../index.html#projects">项目</a>
+      <a href="../../../../blog/index.html">博客</a>
+      <a href="https://github.com/etet2007">GitHub</a>
+    </nav>
+  </header>
+  <main id="main" class="frame article-page">
+
+    <article>
+      <header class="article-header">
+        <a class="back-link" href="../../../../blog/index.html">博客归档</a>
+        <h1>Android Plugin for Gradle &amp; Gradle</h1>
+        <p><time datetime="2017-11-01">2017.11.01</time> · <a href="../../../../tags/index.html#Android">Android</a> <a href="../../../../tags/index.html#Gradle">Gradle</a> <a href="../../../../tags/index.html#Android%20Studio">Android Studio</a></p>
+      </header>
+      <div class="prose"><!-- Multi-Lingual -->
+<h2 id="关于android-plugin-for-gradle--gradle-如何解决开启项目卡死">关于Android Plugin for Gradle &amp; Gradle ，如何解决开启项目卡死？</h2>
+<p><a href="https://gradle.org/">Gradle</a>是一个基于Apache Ant和Apache Maven概念的项目自动化构建工具。它使用一种基于Groovy的语言来声明项目设置，抛弃了基于XML的各种繁琐配置。Gradle和Android Studio其实没有必然的关系，是Android Studio通过Plugin for Gradle 最终使用了Gradle。</p>
+<h2 id="1-gradle版本">1. Gradle版本</h2>
+<p>可以在File &gt; Project Structure &gt; Project menu中设置。
+还可以在项目中的以下文件中设置。</p>
+<blockquote>
+<p>{your project}/gradle/wrapper/gradle-wrapper.properties
+文件内容如下：</p>
+</blockquote>
+<div class="language-groovy highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">distributionBase</span><span class="o">=</span><span class="n">GRADLE_USER_HOME</span>
+<span class="n">distributionPath</span><span class="o">=</span><span class="n">wrapper</span><span class="o">/</span><span class="n">dists</span>
+<span class="n">zipStoreBase</span><span class="o">=</span><span class="n">GRADLE_USER_HOME</span>
+<span class="n">zipStorePath</span><span class="o">=</span><span class="n">wrapper</span><span class="o">/</span><span class="n">dists</span>
+<span class="n">distributionUrl</span> <span class="o">=</span> <span class="n">https</span><span class="err">\</span><span class="o">:</span><span class="c1">//services.gradle.org/distributions/gradle-4.1-all.zip</span>
+</code></pre></div></div>
+<p>distributionUrl 决定了这个项目使用的gradle版本。</p>
+<p>Android Studio打开一个工程时，首先会读取<code class="highlighter-rouge">gradle-wrapper.properties</code> 文件，从而知道这个工程需要哪个版本的gradle，然后就会去保存gradle的文件夹<code class="highlighter-rouge">GRADLE_USER_HOME</code> 去找看存不存在这个版本的gradle，不存在则会去<code class="highlighter-rouge">distributionUrl</code>去下载。</p>
+<h3 id="gradle不同操作系统下的保存位置">Gradle不同操作系统下的保存位置</h3>
+<p>启动项目后，会从网络下载Gradle，保存在下面的目录：
+Linux:</p>
+<blockquote>
+<p>~/.gradle/wrapper/dists</p>
+</blockquote>
+<p>Windows:</p>
+<blockquote>
+<p>C:\users{user name}.gradle\wrapper\dists</p>
+</blockquote>
+<p>Mac:</p>
+<blockquote>
+<p>~/.gradle/wrapper/dists/</p>
+</blockquote>
+<h2 id="2-plugin-for-gradle版本">2. Plugin for Gradle版本</h2>
+<p>Gradle插件和Gradle是两个独立的东西，gradle插件版本是由项目最外层的build.gradle文件决定的。
+app/build.gradle:</p>
+<div class="language-groovy highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">buildscript</span> <span class="o">{</span>
+    <span class="n">repositories</span> <span class="o">{</span>
+        <span class="n">jcenter</span><span class="o">()</span>
+    <span class="o">}</span>
+    <span class="n">dependencies</span> <span class="o">{</span>
+        <span class="n">classpath</span> <span class="s1">'com.android.tools.build:gradle:3.0.0'</span>
+
+        <span class="c1">// NOTE: Do not place your application dependencies here; they belong</span>
+        <span class="c1">// in the individual module build.gradle files</span>
+    <span class="o">}</span>
+<span class="o">}</span>
+</code></pre></div></div>
+<p>在<code class="highlighter-rouge">classpath 'com.android.tools.build:gradle:3.0.0'</code>这个语句中设置，这个版本是和Android Studio的版本一致的，如3.0.0是对应Android Studio 3.0的。</p>
+<h2 id="3-解决卡死的方法">3. 解决卡死的方法。</h2>
+<p>对应不同版本的Gradle，需要使用对应的Plugin for gradle.
+| Plugin version | Required Gradle version |
+| ————– | ———————– |
+| 1.0.0 - 1.1.3  | 2.2.1 - 2.3             |
+| 1.2.0 - 1.3.1  | 2.2.1 - 2.9             |
+| 1.5.0          | 2.2.1 - 2.13            |
+| 2.0.0 - 2.1.2  | 2.10 - 2.13             |
+| 2.1.3 - 2.2.3  | 2.14.1+                 |
+| 2.3.0+         | 3.3+                    |
+| 3.0.0+         | 4.1+                    |</p>
+<ol>
+<li>修改项目中gradle、Plugin for Gradle版本。</li>
+<li>打开项目
+  这个时候Android Studio将自动下载gradle。这时直接退出Android Studio，</li>
+<li>手动下载gradle
+    <blockquote>
+<p>Gradle下载地址：<a href="https://services.gradle.org/distributions/">https://services.gradle.org/distributions/</a></p>
+</blockquote>
+<p>从上面的地址下载对应版本的gradle，我使用迅雷下速度挺快的。将下载的.zip复制到Gradle保存位置相应版本文件夹中一串乱码的文件夹下，注意不用解压。</p>
+</li>
+<li>重新开启Android Studio。
+  Sync一下就可以了。</li>
+</ol>
+<h2 id="参考文章">参考文章：</h2>
+<p>官方配置构建：<a href="https://developer.android.com/studio/build/index.html?hl=zh-cn">https://developer.android.com/studio/build/index.html?hl=zh-cn</a></p>
+<p>主要参考：<a href="http://blog.csdn.net/fuchaosz/article/details/51567808">http://blog.csdn.net/fuchaosz/article/details/51567808</a></p>
+<p>Gradle全面的介绍，介绍得不错。：http://www.jianshu.com/p/9df3c3b6067a</p>
+<h2 id="问题">问题</h2>
+<p>/Applications/Android Studio.app/Contents/gradle是什么东东？！</p>
+
+
+<!-- disqus 评论框 start -->
+
+<!-- disqus 评论框 end --></div>
+
+    </article>
+    <nav class="article-neighbors" aria-label="相邻文章"><a href="../../../01/19/perfectionism/index.html"><span>上一篇</span>完美主义</a><a href="../Head-First-%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/index.html"><span>下一篇</span>Head First 设计模式</a></nav>
+
+  </main>
+  <footer class="frame site-footer">
+    <a href="../../../../about/index.html">关于 Stephen Lau</a>
+    <a href="https://github.com/etet2007">@etet2007</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,140 @@
+/* Shared theme and navigation for the portfolio pages.
+   Navigation layout adapted from https://github.com/Duoasa/Duoasa-Design/blob/fb6af24/styles.css */
+@font-face {
+  font-family: Syne;
+  src: url("./assets/syne.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Roboto;
+  src: url("./assets/roboto.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.portfolio-site {
+  --paper: #080909;
+  --stone: #101112;
+  --thumbnail: #16181c;
+  --ink: #f0f0ea;
+  --muted: #a3a8ae;
+  --accent: #64c7ff;
+  --line: rgb(240 240 234 / 13%);
+  --nav-glass: rgb(255 255 255 / 8%);
+  --portfolio-edge: clamp(1.5rem, 3.1vw, 2.75rem);
+  --body-font: Roboto, system-ui, "PingFang SC", sans-serif;
+  --title-font: Syne, var(--body-font);
+  font-family: var(--body-font);
+}
+
+.portfolio-site[data-theme="light"] {
+  color-scheme: light;
+  --paper: #efede7;
+  --stone: #e4e2dc;
+  --thumbnail: #d9dde5;
+  --ink: #090a0b;
+  --muted: #5d6269;
+  --accent: #005fee;
+  --line: rgb(9 10 11 / 14%);
+  --nav-glass: rgb(255 255 255 / 70%);
+}
+
+html:has(.portfolio-site) { scroll-padding-top: 6rem; }
+
+.portfolio-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2.4vw, 2.125rem);
+  padding: 1.375rem var(--portfolio-edge);
+  color: var(--bar-ink, var(--ink));
+}
+
+.portfolio-bar.is-scrolled {
+  top: 1rem;
+  left: 22%;
+  right: 22%;
+  padding: 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--nav-glass);
+  color: var(--ink);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 24%);
+  backdrop-filter: blur(22px) saturate(130%);
+}
+
+.portfolio-site .skip:focus { z-index: 6; }
+
+.portfolio-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: auto;
+  font: 800 1.125rem/1 var(--title-font);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.portfolio-brand img { width: 2.25rem; height: 2.25rem; border-radius: 50%; }
+
+.portfolio-bar .section-nav {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: clamp(0.65rem, 2vw, 1.75rem);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.portfolio-bar .section-nav a,
+.theme-toggle {
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+
+.portfolio-bar .section-nav a { padding: 0; color: var(--bar-muted, var(--muted)); }
+.portfolio-bar .section-nav a::before { display: none; }
+
+.theme-toggle {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.875rem;
+  border: 1px solid var(--bar-line, var(--line));
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bar-muted, var(--muted));
+  font-family: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.theme-toggle:hover { border-color: currentColor; }
+.portfolio-bar.is-scrolled .section-nav a,
+.portfolio-bar.is-scrolled .theme-toggle { color: var(--muted); }
+.portfolio-bar.is-scrolled .theme-toggle { border-color: var(--line); }
+
+.portfolio-bar .section-nav a:hover,
+.portfolio-bar .section-nav a[aria-current] {
+  color: inherit;
+  text-underline-offset: 0.3em;
+  text-decoration: underline;
+}
+
+@media (max-width: 60rem) {
+  .portfolio-bar.is-scrolled { left: 1rem; right: 1rem; top: 0.75rem; }
+}
+
+@media (max-width: 32.5rem) {
+  .portfolio-bar { padding-block: 1.125rem; gap: 0.625rem; }
+  .portfolio-bar .section-nav a, .theme-toggle { letter-spacing: 0.02em; }
+  .portfolio-brand span { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.portfolio-site) { scroll-behavior: smooth; }
+  .portfolio-bar { transition: inset 420ms ease, padding 420ms ease, border-radius 420ms ease, background 420ms ease; }
+}
